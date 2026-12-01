@@ -64,12 +64,14 @@ three disciplines. The weakest discipline is the ceiling.
 
 The cognitive level above measures *what your team can think and do*. The
 **operational axes** (ALCI Part D) measure *what your habitat actually
-delivers*, across four axes — **Composition** (agent topology), **Testing**
-(verification rigour), **Observability** (agent-activity visibility), and
-**Governance** (enforceability of AI-use rules) — each placed L1–L5.
+delivers*, across five axes — **Composition** (agent topology), **Testing**
+(verification rigour), **Observability** (agent-activity visibility),
+**Governance** (enforceability of AI-use rules), and **Initiative** (which
+decisions are handed to the loop: *done*, then *now*, then *what next*) —
+each placed L1–L5.
 
 By default the agent places the axes **evidence-first** from the repo
-scan; you can opt into the full 40-statement ALCI Part D survey for a
+scan; you can opt into the full 50-statement ALCI Part D survey for a
 rigorous per-axis score.
 
 The **Habitat Build Gap** combines the two views:
@@ -81,8 +83,19 @@ Habitat Build Gap = cognitive level − operational axes mean
 - **Coherent** (`abs(gap) < 0.5`) — team and habitat at the same level.
 - **Ambition outpaces enablement** (`gap ≥ +0.5`) — build the habitat your
   team's thinking already implies.
-- **Inherited habitat** (`gap ≤ −0.5`) — literacy uplift before further
-  harness extension.
+- **Unused range** (`gap ≤ −0.5`) — the habitat supports more than the team
+  uses. That is benign where lighter ways of working fit the work. It is an
+  *inherited habitat* where the team does not understand the range, and then
+  literacy uplift comes before further harness extension. The agent asks you
+  which it is.
+
+If Initiative sits two or more levels above Testing or Governance, the
+assessment also flags **tool-supplied range**: your tools have handed you
+range you have not yet made safe.
+
+If your previous assessment was made with four axes, this one reports both
+the five-axis mean and the four-axis mean, so you can read the trend across
+the change.
 
 The signal is **coherence**, not the size of the level: a coherent L2/L2
 team is healthier than an incoherent L4/L1 team. The Governance axis is

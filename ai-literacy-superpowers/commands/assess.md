@@ -63,10 +63,10 @@ are actually used.
 
 Ask ONE question at a time. Wait for each answer.
 
-The four **operational axes** (ALCI Part D) are placed **evidence-first**
+The five **operational axes** (ALCI Part D) are placed **evidence-first**
 by default from the scan; fold one or two axis-specific questions in
 here only where an axis's evidence is ambiguous. Then offer the **opt-in
-40-statement ALCI Part D survey** for teams wanting the rigorous
+50-statement ALCI Part D survey** for teams wanting the rigorous
 per-axis score (see the `ai-literacy-assessment` skill and
 `references/operational-axes.md`).
 
@@ -82,7 +82,8 @@ The weakest discipline is the ceiling.
 Create `assessments/YYYY-MM-DD-assessment.md` using the template from
 the skill's references. Fill every section with specific evidence —
 including the **Operational Axes (ALCI Part D)** table (Composition,
-Testing, Observability, Governance, each placed L1–L5 with evidence)
+Testing, Observability, Governance, Initiative, each placed L1–L5 with
+evidence)
 and the **Habitat Build Gap** block (level − axes mean = signed gap +
 interpretation regime). State which placement mode was used
 (evidence-first or survey).
@@ -103,13 +104,14 @@ against `ai-literacy-assessment/references/assessment-template.md`.
 3. Discipline Maturity contains a markdown table with rows for each
    scored discipline
 4. Gaps section contains at least one item (every project has gaps)
-5. Operational Axes table names all four axes (Composition, Testing,
-   Observability, Governance), each with a placement and evidence
+5. Operational Axes table names all five axes (Composition, Testing,
+   Observability, Governance, Initiative), each with a placement and
+   evidence
 6. Habitat Build Gap block is internally consistent: the gap equals
    level placement minus the operational axes mean (to one decimal),
    and the interpretation matches the regime for that gap (`abs < 0.5`
    → Coherent; `≥ +0.5` → Ambition outpaces enablement; `≤ −0.5` →
-   Inherited habitat)
+   Unused range, with the team's answer on which reading applies)
 7. The Governance axis placement matches the Governance Dimension
    level (the two governance views must not diverge)
 

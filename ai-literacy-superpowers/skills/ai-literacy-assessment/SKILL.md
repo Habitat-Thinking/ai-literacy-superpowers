@@ -279,10 +279,10 @@ assessments using the markers, the adjustments will tune.
 
 ## Operational Axes (ALCI Part D)
 
-The framework's ALCI was extended with **Part D — four operational
+The framework's ALCI was extended with **Part D — five operational
 axes** that measure what the team's *habitat actually delivers*,
 complementing the cognitive level placement from the scoring heuristic
-above. The four axes, their L1–L5 marker statements, the evidence map,
+above. The five axes, their L1–L5 marker statements, the evidence map,
 the Habitat Build Gap formula, and the interpretation regimes are
 defined in full in `references/operational-axes.md` — the single,
 self-contained source (no external repo is read at runtime).
@@ -293,6 +293,8 @@ The axes:
 - **Testing** — verification rigour
 - **Observability** — agent-activity visibility and feedback loop
 - **Governance** — formality/enforceability of AI-use governance
+- **Initiative** — which decisions are handed to the loop: *done*, then
+  *now*, then *what next*
 
 ### Administration (hybrid)
 
@@ -302,8 +304,8 @@ The axes:
   cognitive level is evidenced. Ask one or two clarifying questions for
   an axis only where evidence is ambiguous, within the 3–5 question
   budget.
-- **Survey (opt-in).** Offer the full 40-statement ALCI Part D survey
-  (4 axes × 5 levels × 2 statements) for teams wanting the rigorous
+- **Survey (opt-in).** Offer the full 50-statement ALCI Part D survey
+  (5 axes × 5 levels × 2 statements) for teams wanting the rigorous
   instrument. Administer on the Strongly-Disagree (1) →
   Strongly-Agree (5) scale, taking the higher-scoring level per axis.
   Record which mode was used in the assessment document.
@@ -324,15 +326,26 @@ Combine the cognitive view with the operational view:
 Habitat Build Gap = level_placement − operational_axes_mean
 ```
 
-`operational_axes_mean` is the mean of the four axis scores. Interpret:
+`operational_axes_mean` is the mean of the five axis scores. Interpret:
 
 | Gap | Name | Meaning |
 | --- | --- | --- |
 | `abs(gap) < 0.5` | **Coherent** | Team and habitat at the same level. |
 | `gap ≥ +0.5` | **Ambition outpaces enablement** | Build the habitat the team's thinking implies. |
-| `gap ≤ −0.5` | **Inherited habitat** | Literacy uplift before further harness extension. |
+| `gap ≤ −0.5` | **Unused range** | Benign where lighter ways of working fit the work; an inherited habitat where the team does not understand the range. Ask the team which it is; only the second calls for literacy uplift. |
 
 The headline signal is **coherence**, not the size of the level: a
-coherent L2/L2 team is healthier than an incoherent L4/L1 team. See
-`references/operational-axes.md` for the full treatment and output
+coherent L2/L2 team is healthier than an incoherent L4/L1 team.
+
+Two further readings sit beside the gap without changing it:
+
+- **Tool-supplied range.** When Initiative is placed at least two levels
+  above Testing or Governance, flag it: the tools have handed the team
+  range it has not yet made safe. Literacy uplift before further
+  extension.
+- **Comparability.** If the previous assessment placed only four axes,
+  report both the five-axis mean and the four-axis mean (Initiative
+  excluded) for this one cycle.
+
+See `references/operational-axes.md` for the full treatment and output
 format.
