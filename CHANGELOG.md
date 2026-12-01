@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.93.0 — 2026-12-01
+
+### /assess re-syncs ALCI Part D with the framework: five axes
+
+- Added the fifth operational axis, **Initiative** — which decisions the team
+  has handed to the loop: *done*, then *now*, then *what next*. Its L1–L5
+  markers are copied verbatim from the framework, with an evidence map for
+  evidence-first placement (per-turn checks, machine-checkable stop
+  conditions, scheduled or event-triggered runs with declared limits,
+  self-selecting or composed loops). `operational_axes_mean` is now the mean
+  of five axes, so the Habitat Build Gap matches the framework and *The
+  Sovereign Engineer* (Appendix C) again. (#631)
+- Re-synced five marker statements that had been rewritten upstream: Testing
+  L3 and L4 (verifier independence), Observability L3 and L4 (run-level truth,
+  loop-fleet health) and Governance L4 (loops cannot change their own stop
+  condition, verifier or budget). The opt-in survey grows from 40 to 50
+  statements.
+- Renamed the negative-gap regime from *Inherited habitat* to **Unused
+  range**, as upstream. The assessor now asks the team which reading applies —
+  benign range, or an inherited habitat that needs literacy uplift first —
+  instead of assuming the second.
+- Added the **tool-supplied range** flag: Initiative two or more levels above
+  Testing or Governance means the tools handed the team range it has not yet
+  made safe.
+- For one cycle after an earlier four-axis assessment, the document reports
+  both the five-axis and the four-axis mean so the trend reads across the
+  change.
+
 ## 0.92.0 — 2026-09-17
 
 ### The constraint gate becomes a check that can run

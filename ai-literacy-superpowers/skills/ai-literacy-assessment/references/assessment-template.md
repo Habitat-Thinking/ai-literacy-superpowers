@@ -76,8 +76,10 @@ the team at this level rather than the next.}}
 | Testing | L{{1-5}} | {{Verification evidence — suites, coverage, mutation, regression}} |
 | Observability | L{{1-5}} | {{Visibility evidence — logging, metrics, dashboards, calibration}} |
 | Governance | L{{1-5}} | {{Enforcement evidence — see Governance Dimension below for the deep-dive}} |
+| Initiative | L{{1-5}} | {{Loop evidence — per-turn checks, machine-checkable stop conditions, scheduled or triggered runs with declared limits}} |
 
-Operational axes mean: L{{mean to one decimal}}
+Operational axes mean: L{{mean of five, to one decimal}}
+Four-axis mean (Initiative excluded): L{{mean to one decimal — include this line only if the previous assessment placed four axes}}
 
 ## Habitat Build Gap
 
@@ -88,13 +90,17 @@ Operational axes mean (Part D):              L{{mean}}
   Testing:        L{{1-5}}
   Observability:  L{{1-5}}
   Governance:     L{{1-5}}
+  Initiative:     L{{1-5}}
 Habitat Build Gap:                           {{signed gap, e.g. +1.0}}
-Interpretation:                              {{Coherent | Ambition outpaces enablement | Inherited habitat}}
+Interpretation:                              {{Coherent | Ambition outpaces enablement | Unused range}}
+Flag:                                        {{Tool-supplied range — only if Initiative ≥ 2 levels above Testing or Governance; otherwise omit}}
 ```
 
 {{One-paragraph reading of the gap: what the coherence (or incoherence)
 between the cognitive level and the operational axes means for where to
-invest — habitat build (positive gap) or literacy uplift (negative gap).
+invest — habitat build (positive gap), or, for a negative gap, the
+team's answer on whether the unused range is benign or an inherited
+habitat that needs literacy uplift first.
 The signal is coherence, not the size of the level.}}
 
 ## Strengths

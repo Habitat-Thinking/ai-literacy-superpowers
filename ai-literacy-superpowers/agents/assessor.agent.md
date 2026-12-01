@@ -153,9 +153,9 @@ listed above in a follow-up iteration; until then, prefer reporting
 
 #### Phase 1c: Operational-axes evidence (ALCI Part D)
 
-Gather observable evidence for the **four operational axes** —
-Composition, Testing, Observability, Governance — using the evidence
-map in:
+Gather observable evidence for the **five operational axes** —
+Composition, Testing, Observability, Governance, Initiative — using the
+evidence map in:
 
 ```text
 ai-literacy-superpowers/skills/ai-literacy-assessment/references/operational-axes.md
@@ -172,7 +172,10 @@ coverage / mutation / regression / agent-authored scenarios →
 **Testing**; logging / metrics / dashboards / snapshots / calibration /
 OTel → **Observability**; HARNESS.md constraints + enforcement ratio /
 policy-as-code CI / audit cadence → **Governance** (this reuses the
-Governance Dimension evidence). Record evidence per axis with file
+Governance Dimension evidence); per-turn hooks / machine-checkable stop
+conditions / scheduled or event-triggered agent runs with declared
+scope, budget, verifier and escalation / self-selecting or composed
+loops → **Initiative**. Record evidence per axis with file
 paths, exactly as for the cognitive level.
 
 ### Phase 2: Present findings and ask clarifying questions
@@ -194,10 +197,10 @@ axis-specific questions into this phase (within the 3–5 budget). Then
 **offer the opt-in survey**:
 
 > "Place the operational axes from observable evidence (default), or
-> administer the full 40-statement ALCI Part D survey (≈10 min) for a
+> administer the full 50-statement ALCI Part D survey (≈12 min) for a
 > rigorous per-axis score?"
 
-On opt-in, administer the 40 marker statements from
+On opt-in, administer the 50 marker statements from
 `references/operational-axes.md` on the Strongly-Disagree (1) →
 Strongly-Agree (5) scale, two statements per level, taking the
 higher-scoring level per axis. Record which mode was used.
@@ -237,18 +240,28 @@ changes the picture.
 
 #### Phase 3b: Place the operational axes and compute the Habitat Build Gap
 
-Independently of the cognitive level, place each of the four
+Independently of the cognitive level, place each of the five
 operational axes L1–L5 from the Phase 1c evidence (or the survey
 scores, if the survey was taken), citing evidence per axis. Then
 compute, per `references/operational-axes.md`:
 
 ```text
-operational_axes_mean = mean(Composition, Testing, Observability, Governance)
+operational_axes_mean = mean(Composition, Testing, Observability, Governance, Initiative)
 Habitat Build Gap     = level_placement − operational_axes_mean
 ```
 
 Classify the gap into one of the three regimes (Coherent /
-Ambition outpaces enablement / Inherited habitat). The **Governance
+Ambition outpaces enablement / Unused range). For **Unused range**, do
+not guess which reading applies: ask the team whether they built the
+habitat and understand why each constraint exists (one question, within
+the Phase 2 budget), and record the answer — benign range, or an
+inherited habitat that needs literacy uplift first.
+
+Then check for **tool-supplied range**: if Initiative is placed at least
+two levels above Testing or Governance, flag it beside the gap (it does
+not change the gap). Finally, if the most recent previous assessment in
+`assessments/` placed only four axes, also report the **four-axis mean**
+(Initiative excluded) alongside the five-axis mean for this one cycle. The **Governance
 axis** placement must be **consistent** with the Governance Dimension
 deep-dive (Phase 4 / the Governance Dimension section) — they are two
 views of the same governance level, not independent scores. The axes
