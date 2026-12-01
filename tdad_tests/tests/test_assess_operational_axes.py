@@ -6,14 +6,16 @@ acceptance scenarios in the design spec:
     docs/superpowers/specs/2026-06-01-assess-operational-axes-design.md
 
 The framework's ALCI was extended upstream with Part D (four operational
-axes) and the Habitat Build Gap. /assess is brought into line. The
+axes, then a fifth, Initiative) and the Habitat Build Gap. The five-axis
+re-sync is specified in
+docs/superpowers/specs/2026-12-01-assess-initiative-axis-design.md. /assess is brought into line. The
 behavioural contract (that a live /assess run places the axes and
 computes a correct gap) is documentation-only at this layer, consistent
 with how the plugin's other commands are tested offline.
 
 A load-bearing requirement is SELF-CONTAINMENT: the plugin ships
 standalone via the marketplace, so no assess artifact may read the
-upstream framework repo at runtime. The four axes' full marker text is
+upstream framework repo at runtime. The five axes' full marker text is
 embedded in references/operational-axes.md; the only upstream mention is
 the provenance/attribution block in that one file.
 """
@@ -55,12 +57,21 @@ def assess_paths(plugin_path: Path) -> dict:
     }
 
 
-FOUR_AXES = ("Composition", "Testing", "Observability", "Governance")
+FIVE_AXES = (
+    "Composition",
+    "Testing",
+    "Observability",
+    "Governance",
+    "Initiative",
+)
 REGIMES = (
     "Coherent",
     "Ambition outpaces enablement",
-    "Inherited habitat",
+    "Unused range",
 )
+# The regime was renamed upstream (framework c5f94a4). "Inherited habitat"
+# survives only as one *reading* of Unused range, never as a regime name.
+RETIRED_REGIME_ROW = "**Inherited habitat** |"
 
 
 # -- Scenario 5: the new self-contained reference exists --------------
@@ -75,13 +86,13 @@ def test_operational_axes_reference_exists(assess_paths: dict) -> None:
     )
 
 
-def test_operational_axes_reference_names_four_axes_with_markers(
+def test_operational_axes_reference_names_five_axes_with_markers(
     assess_paths: dict,
 ) -> None:
     """Scenario 5: the reference names all four axes and embeds L1–L5
     marker text (proves the content is embedded, not referenced)."""
     body = assess_paths["operational_axes"].read_text()
-    for axis in FOUR_AXES:
+    for axis in FIVE_AXES:
         assert axis in body, (
             f"operational-axes.md must name the {axis!r} axis."
         )
@@ -91,6 +102,16 @@ def test_operational_axes_reference_names_four_axes_with_markers(
         "We use mutation testing to verify our tests",  # Testing L2
         "Observability is closed-loop",  # Observability L5
         "written constitution (CLAUDE.md / HARNESS.md)",  # Governance L3
+        # Initiative (framework 7f976e9).
+        "I prompt the agent one turn at a time and judge each result myself",  # L1
+        "Our stop conditions are bound to harness checks",  # L3
+        "Loops are composed: one loop's verified output is another's trigger",  # L5
+        # Re-synced markers (framework 18ed62f, 3546e7a, 1dd9b18).
+        "a validator that did not do the work",  # Testing L3
+        "we test the verifiers as we test the code",  # Testing L4
+        "an idle run is not a green run",  # Observability L3
+        "loop-fleet health",  # Observability L4
+        "No loop can change its own stop condition, verifier or budget",  # Governance L4
     ]
     for marker in embedded_markers:
         assert marker in body, (
@@ -114,6 +135,65 @@ def test_habitat_build_gap_formula_and_regimes(assess_paths: dict) -> None:
         assert regime in body, (
             f"operational-axes.md must name the {regime!r} interpretation "
             "regime (spec §4)."
+        )
+    assert RETIRED_REGIME_ROW not in body, (
+        "operational-axes.md must not keep Inherited habitat as a regime "
+        "row; it was renamed Unused range (2026-12-01 spec §2)."
+    )
+
+
+def test_reference_mean_is_over_five_axes(assess_paths: dict) -> None:
+    """2026-12-01 scenario 2: the mean is over five axes, and the
+    Initiative evidence map is documented."""
+    body = assess_paths["operational_axes"].read_text()
+    assert "mean of the five axis scores" in body
+    assert "four axis scores" not in body
+    assert "| **Initiative** |" in body, (
+        "operational-axes.md evidence map must carry an Initiative row."
+    )
+
+
+def test_tool_supplied_range_flag_documented(assess_paths: dict) -> None:
+    """2026-12-01 scenario 4: the tool-supplied range flag is documented
+    in the reference, the SKILL and the agent."""
+    for key in ("operational_axes", "skill", "agent"):
+        body = assess_paths[key].read_text()
+        assert "tool-supplied range" in body.lower(), (
+            f"{assess_paths[key].name} must document the tool-supplied "
+            "range flag (2026-12-01 spec §2)."
+        )
+
+
+def test_comparability_rule_documented(assess_paths: dict) -> None:
+    """2026-12-01 scenario 7: report both means for one cycle after a
+    four-axis assessment."""
+    for key in ("operational_axes", "agent"):
+        body = assess_paths[key].read_text()
+        assert "four-axis mean" in body, (
+            f"{assess_paths[key].name} must document the one-cycle "
+            "comparability rule (2026-12-01 spec §2)."
+        )
+
+
+def test_no_artefact_describes_retired_survey_or_regime(
+    assess_paths: dict,
+) -> None:
+    """2026-12-01 scenarios 3 + 5: no assess artefact still describes the
+    40-statement survey or the four-axis mean, or classifies a gap as
+    Inherited habitat."""
+    for key in ("command", "skill", "agent", "template", "how_to"):
+        body = assess_paths[key].read_text()
+        assert "40-statement" not in body, (
+            f"{assess_paths[key].name} still describes the 40-statement "
+            "survey; it is 50 statements over five axes."
+        )
+        assert "four operational axes" not in body, (
+            f"{assess_paths[key].name} still says four operational axes."
+        )
+        flat = " ".join(body.split())
+        assert "Inherited habitat |" not in body and "→ Inherited habitat" not in flat, (
+            f"{assess_paths[key].name} still classifies a negative gap as "
+            "Inherited habitat; the regime is Unused range."
         )
 
 
@@ -141,7 +221,7 @@ def test_template_operational_axes_table_names_axes(
     """Scenario 2: the template's Operational Axes table names all four
     axes and has a placement + evidence column."""
     body = assess_paths["template"].read_text()
-    for axis in FOUR_AXES:
+    for axis in FIVE_AXES:
         assert axis in body, (
             f"assessment-template.md Operational Axes table must row the "
             f"{axis!r} axis (spec §6)."
@@ -163,7 +243,7 @@ def test_skill_documents_part_d(assess_paths: dict) -> None:
         "SKILL.md must document the Operational Axes (ALCI Part D) "
         "section (spec §6)."
     )
-    for axis in FOUR_AXES:
+    for axis in FIVE_AXES:
         assert axis in body, f"SKILL.md must name the {axis!r} axis."
     assert "Habitat Build Gap = level_placement − operational_axes_mean" in body, (
         "SKILL.md must document the Habitat Build Gap formula."
@@ -177,9 +257,9 @@ def test_skill_documents_hybrid_administration(assess_paths: dict) -> None:
     assert "Evidence-first" in body or "evidence-first" in body, (
         "SKILL.md must document the evidence-first default (spec §5.1)."
     )
-    assert "40-statement" in body, (
-        "SKILL.md must document the opt-in 40-statement survey "
-        "(spec §5.2)."
+    assert "50-statement" in body, (
+        "SKILL.md must document the opt-in 50-statement survey "
+        "(2026-12-01 spec §2)."
     )
 
 
@@ -228,6 +308,10 @@ def test_command_documents_sections_and_checkpoint(
     assert "level placement minus the operational axes mean" in body, (
         "assess.md validation checkpoint must verify gap = level − mean "
         "(spec §6, checkpoint check 6)."
+    )
+    assert "names all five axes" in body, (
+        "assess.md validation checkpoint must require all five axes "
+        "(2026-12-01 scenario 6)."
     )
     assert "Governance axis placement matches the Governance Dimension" in body, (
         "assess.md validation checkpoint must verify the two governance "
@@ -315,7 +399,7 @@ def test_how_to_documents_axes_and_gap(assess_paths: dict) -> None:
         "run-an-assessment.md must document the Habitat Build Gap "
         "(spec §6)."
     )
-    for axis in FOUR_AXES:
+    for axis in FIVE_AXES:
         assert axis in body, (
             f"run-an-assessment.md must name the {axis!r} axis."
         )
